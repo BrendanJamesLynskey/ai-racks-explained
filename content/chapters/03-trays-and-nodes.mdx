@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the equation above, $S$ bytes travel in $C$ chunks along a path of links, link $i$ having bandwidth $B_i$ and the slowest link $B_{\min}$; $T$ is the total time.
+
 A GB200 NVL72 **compute tray** is a 1U box with two GB200 superchips: <V of="sys.gb200-nvl72.cpus_per_tray" fmt="int" /> Grace CPUs and <V of="sys.gb200-nvl72.gpus_per_tray" fmt="int" /> Blackwell GPUs. Each Grace connects to its two GPUs over **NVLink-C2C** (<V of="sys.gb200-nvl72.c2c_bidir" fmt="rate" />, both directions together) and has up to <V of="sys.gb200-nvl72.lpddr_per_cpu" fmt="bytes" /> of its own LPDDR5X memory at up to <V of="sys.gb200-nvl72.lpddr_bw_per_cpu" fmt="rate" />. The tray also carries <V of="sys.gb200-nvl72.nics_per_tray" fmt="int" /> ConnectX-7 network cards, one <V of="sys.gb200-nvl72.nic_bps" fmt="bits" /> port per GPU for the compute fabric, and <V of="sys.gb200-nvl72.dpus_per_tray" fmt="int" /> BlueField-3 DPUs for storage and management traffic. The GPUs' NVLinks leave from the back of the tray through cable cartridges to the switch trays.
 
 <span id="r-paths" />

@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the equation above, TTFT is the time to first token and TPOT the time per output token. $W_{\text{queue}}$ is the wait for a free prefill instance, $T_{\text{prefill}}$ the prefill time, $L_{\text{prompt}}$ the prompt's length in tokens, $s_{\text{KV}}$ the KV-cache bytes per token, $B_{\text{link}}$ the bandwidth of the link that carries the cache from prefill to decode, and $B_{\text{HBM}}$ the decode GPU's memory bandwidth.
+
 Serving a large model has two phases with opposite needs. **Prefill** reads the whole prompt in one pass: thousands of tokens share each weight read, so it is limited by compute. **Decode** produces one token per request per step, re-reading the weights and the request's KV cache each time, so it is limited by memory bandwidth. Run both on the same GPUs and each gets in the other's way: a long prefill stalls every decode stream batched with it. **Disaggregated serving** gives each phase its own pool of GPUs and moves each request's KV cache from the prefill pool to the decode pool after its first token (DistServe and Splitwise, both 2023-24 papers; [Serving, chapter 11](https://llm-inference-explained.vercel.app/learn/11-why-disaggregate) explains why).
 
 A rack is a natural unit for it. Inside one NVL72-class rack every GPU is one NVLink switch hop from every other, so the KV hand-off never touches the network.

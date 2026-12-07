@@ -9,6 +9,8 @@
 
 <span id="r-split" />
 
+In the equation above, a GPU's rank is built from its position in each kind of parallelism: $d$ is its data-parallel replica, $p$ its pipeline stage and $t$ its tensor-parallel index, with $PP$ the number of pipeline stages and $TP$ the tensor-parallel degree. $N_{\text{NVLink}}$ is the number of GPUs in one NVLink domain, so the domain is the rank divided by that, rounded down.
+
 A model too large for one GPU is split three ways ([Training, chapters 11 and 12](https://transformer-training-explained.vercel.app/training/12-model-parallelism) explain each). **Tensor parallelism** splits every layer across a few GPUs, which then all-reduce their partial results twice per layer, every micro-batch. **Pipeline parallelism** gives each group of layers to a different set of GPUs and passes activations from stage to stage. **Data parallelism** runs copies of the whole arrangement on different data and averages their gradients once a step, which can overlap with the backward pass. The traffic falls in that order. Narayanan et al. (2021) give the rule for servers of $g$ GPUs: tensor parallelism up to degree $g$, inside the server's NVLink domain, then pipeline parallelism across servers; data parallelism, the lightest, goes outermost.
 
 The animation places a small job, one tensor-parallel group per frame, in the order Llama 3's training used: tensor-parallel ranks innermost, then pipeline stage, then replica. Each line joins a group to the stage before it: green when the activations stay on NVLink, dashed blue when they cross the network.

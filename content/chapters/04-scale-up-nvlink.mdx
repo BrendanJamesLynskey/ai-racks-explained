@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the first equation above, $n$ is the number of GPUs in the ring, $S$ the bytes in each GPU's vector and $B$ the link bandwidth per direction; $T_{\text{ring}}$ is the time of the ring all-reduce.
+
 Many of the communications in a model split over GPUs are **collectives**: every GPU contributes and every GPU receives. Tensor parallelism ends each attention and MLP block with an **all-reduce** (every GPU needs the sum of everyone's partial results); expert parallelism routes tokens to the GPUs holding their experts with an **all-to-all**.
 
 The animation runs the classic ring all-reduce on real numbers. Each GPU cuts its vector into $n$ chunks. In the **reduce-scatter** half, every GPU sends one chunk to its neighbour, which adds it to its own; after $n-1$ steps each GPU owns one complete chunk of the sum. In the **all-gather** half, the finished chunks travel round the ring for another $n-1$ steps. Every link is busy every step, and each GPU sends $2(n-1)/n$ of its vector, close to twice its size, whatever $n$ is: the ring is bandwidth-optimal (Patarasuk and Yuan, 2009).
