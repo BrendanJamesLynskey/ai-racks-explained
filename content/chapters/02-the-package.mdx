@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the equation above, $W$ is the bytes of weights, $C_{\text{HBM}}$ the HBM capacity of one GPU package (a number $n_{\text{stacks}}$ of stacks of $c_{\text{stack}}$ bytes each), $N_{\text{GPU}}$ the number of GPUs needed to hold the weights, $B_{\text{HBM}}$ one package's HBM bandwidth and $t_{\text{read}}$ the time to read each GPU's share once.
+
 A data-centre GPU is a **package**: one or two compute dies in the middle and stacks of HBM (high-bandwidth memory) around them, on a silicon interposer or bridge that carries thousands of wires between them. Each HBM stack is DRAM dies stacked on a base die, with a 1,024-bit interface in HBM3 and HBM3E and a 2,048-bit one in HBM4 ("double from the previous generation", [SK hynix](https://news.skhynix.com/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/)), which is much of why Rubin's per-stack bandwidth jumps; that width is why the stacks sit millimetres from the compute die instead of on the board.
 
 The two packages in the animation:

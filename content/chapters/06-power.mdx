@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the equation above, a rack's power alternates between $P_{\text{hi}}$ for a time $t_{\text{hi}}$ and $P_{\text{lo}}$ for $t_{\text{lo}}$, $E$ is the energy the rack's store can supply, $\bar P$ is the average power and $P_{\text{grid}}$ the lowest steady level the grid then has to supply.
+
 A GB200 NVL72 rack draws about <V of="sys.gb200-nvl72.rack_power_w" fmt="watts" />, NVIDIA's own figure in the DGX GB200 user guide. Spread over its <V of="sys.gb200-nvl72.gpus" fmt="int" /> GPUs that is <V of="pow.per_gpu_w" fmt="watts" /> each, against a Blackwell GPU's maximum of <V of="gpu.b200.tdp_w" fmt="watts" />: the rest goes to the Grace CPUs, the NVLink switch trays, network cards, fans and conversion losses.
 
 <span id="r-shelves" />
@@ -47,7 +49,7 @@ $$
 
 where the second is the draw that refills the store in the low phase. When $E \ge (P_{\text{hi}} - \bar P)\,t_{\text{hi}}$ both levels equal the average $\bar P$: the grid sees no swing at all.
 
-On the bus, current and resistive loss for power $P$ at voltage $V$ are
+On the bus, current $I$ and resistive loss for power $P$ at voltage $V$ (bus resistance $R$) are
 
 $$
 I = \frac{P}{V}, \qquad P_{\text{loss}} = I^2 R \;\Rightarrow\; \frac{P_{\text{loss}}(V)}{P_{\text{loss}}(54\ \text{V})} = \left(\frac{54}{V}\right)^{2}.

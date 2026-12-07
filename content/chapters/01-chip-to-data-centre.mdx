@@ -9,6 +9,8 @@
 
 <span id="r-rungs" />
 
+In the equation above, $t$ is the time to move a payload of $S$ bytes out of one GPU at bandwidth $B$ per GPU per direction, which depends on where the data goes: $B_{\text{HBM}}$ inside the package, $B_{\text{NVLink}}$ inside the rack, $B_{\text{network}}$ beyond it.
+
 A training or inference cluster is built in rungs, each a box of the rung below. The animation climbs them for **GB200 NVL72** racks, arranged the way NVIDIA's published DGX SuperPOD reference architecture arranges them:
 
 - **The package**: one GPU, two compute dies and their HBM, reading memory at <V of="ladder.package.bw" fmt="rate" />.

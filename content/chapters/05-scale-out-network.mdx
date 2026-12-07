@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+In the equation above, $N$ is the number of GPUs, $k$ the number of ports on each switch, $d$ the ports a leaf switch gives down to GPUs and $u$ the ports it gives up to the spine switches (so $d + u = k$); $N_{\max}$ is the largest cluster the tiers can hold.
+
 Past the rack, GPUs reach each other through a switched network: InfiniBand (NVIDIA Quantum) or Ethernet (Spectrum-X and others), one port per GPU. The standard shape is the **fat tree**, or folded Clos network (Leiserson 1985; Al-Fares, Loukissas and Vahdat 2008): **leaf** switches connect GPUs, **spine** switches connect leaves, and when that runs out, **core** switches connect groups of leaves and spines. If every leaf has as many links up as GPUs down, any half of the GPUs can talk to the other half at full rate: the fabric is **non-blocking**.
 
 <span id="r-size" />
@@ -45,7 +47,7 @@ $$
 L = \left\lceil \frac{N}{d} \right\rceil, \qquad S = \left\lceil \frac{L\,u}{k} \right\rceil .
 $$
 
-Three tiers group $k/2$ leaves and $k/2$ aggregation switches into pods of $k d / 2$ GPUs under $\lceil P\,(k/2)^2 / k \rceil$ core switches for $P$ pods; a full non-blocking tree holds $k^3/4$ GPUs with $5k^2/4$ switches (Al-Fares et al.). Links: $N$ to the leaves, $L u$ leaf-to-spine and, with three tiers, $P (k/2)^2$ aggregation-to-core; every optical link has a transceiver at each end.
+Three tiers group $k/2$ leaves and $k/2$ aggregation switches into pods of $k d / 2$ GPUs under $\lceil P\,(k/2)^2 / k \rceil$ core switches for $P$ pods; a full non-blocking tree holds $k^3/4$ GPUs with $5k^2/4$ switches (Al-Fares et al.). Links: $N$ to the leaves, $L u$ leaf-to-spine ($L$ leaves) and, with three tiers, $P (k/2)^2$ aggregation-to-core; every optical link has a transceiver at each end.
 
 </Layer>
 
